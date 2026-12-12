@@ -87,7 +87,7 @@ class KOMAHUB : public INDI::DefaultDevice
 
         INDI::PropertyNumber InputVoltageNP{1};
 
-        typedef struct
+        struct OutPort
         {
             GetOutputSettingsResponse settings;
 
@@ -97,9 +97,9 @@ class KOMAHUB : public INDI::DefaultDevice
             INDI::PropertyNumber FuseNP{1};
             INDI::PropertyNumber DutyCycleNP{1};
             INDI::PropertyNumber CurrentNP{1};
-        } PortStruct;
+        };
 
-        PortStruct Ports[numPorts] {};
+        OutPort Ports[numPorts] {};
 
         // DS18B20 temperature probes, up to 4
         unsigned int numTemperatureProbes{ 0 };
